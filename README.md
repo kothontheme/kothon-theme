@@ -20,9 +20,21 @@ A free, light, and fast Blogger theme. It looks good on phones and computers, su
 
 Download the latest version from the [Releases](../../releases/latest) page.
 
-## Installation
+## ChangeLog
 
-Follow the step-by-step guide in [INSTALL.md](INSTALL.md).
+[ChangeLog](https://kothontheme.blogspot.com/p/changelog.html)
+
+## View Demo
+
+[Demo](https://kothontheme.blogspot.com/).
+
+## How to Settings
+
+[Click Here](https://kothontheme.blogspot.com/)
+
+## How to Instal
+
+Follow the step-by-step guide in [INSTALL.md](https://kothontheme.blogspot.com/2026/12/how-to-install-kothon-theme-blogger.html).
 
 ## License
 
