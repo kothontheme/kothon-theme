@@ -213,6 +213,7 @@ border-radius: 8px;
 background: #f8fafc;
 }
 body#layout #also-read:before{content:"Also Read: type 3 to show, 0 or off to hide";}
+body#layout .kt-top,body#layout .kt-admin-bar,body#layout .kt-side-progress,body#layout .kt-skip{display:none!important;}
 ]]></b:template-skin>
 </b:if>
 </head>
