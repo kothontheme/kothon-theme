@@ -26,7 +26,7 @@ Download the latest version from the [Releases](../../releases/latest) page.
 
 ## View Demo
 
-[Demo](https://kothontheme.blogspot.com/).
+[Demo](https://kothontheme-demo.blogspot.com/).
 
 ## How to Settings
 
