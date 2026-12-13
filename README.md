@@ -2,7 +2,7 @@
 
 A free, light, and fast Blogger theme. It looks good on phones and computers, supports dark mode, and is built for search engines.
 
-**Version:** 1.0.0
+**Version:** 1.0.1
 **License:** MIT
 
 ## Features
