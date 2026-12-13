@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
 <html b:css='false' b:defaultwidgetversion='2' b:js='true' b:layoutsVersion='3' b:render='true' b:responsive='true' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'><b:attr name='xmlns' value=''/><b:attr name='xmlns:b' value=''/><b:attr name='xmlns:expr' value=''/><b:attr name='xmlns:data' value=''/><head>
-<!-- Kothon Theme v1.0.0 | (c) Kothon | All rights reserved -->
+<!-- Kothon Theme v1.0.1 | (c) Kothon | All rights reserved -->
 <script>/*<![CDATA[*/(function(){var u=location.href,c=u.replace(/([?\x26])m=[01]\x26?/,'$1').replace(/[?\x26]$/,''),i=c.indexOf('%3D');if(i>0){c=c.slice(0,i);}if(c!==u){history.replaceState({},document.title,c);}})();/*]]>*/</script>
 <script>window.KT_CONFIG={blogId:&quot;<data:blog.blogId/>&quot;,locale:&quot;<data:blog.locale/>&quot;,toc:<b:eval expr='data:skin.vars.kt_toc == &quot;true&quot;'/>,analyticsId:&quot;<b:eval expr='data:skin.vars.kt_analytics_id'/>&quot;,preview:<b:if cond='data:view.isPreview'>true<b:else/>false</b:if>};</script>
 <meta expr:content='(data:view.search.query or data:view.isError) ? &quot;noindex,follow,max-image-preview:large&quot; : &quot;max-image-preview:large&quot;' name='robots'/>
@@ -21,7 +21,7 @@
 Blogger Template Style
 Name     :  Kothon
 License  :  MIT (see LICENSE file)
-Version  :  v1.0.0
+Version  :  v1.0.1
 Author   :  Kothon
 Website  :  https://kothontheme.blogspot.com/
 ----------------------------------------------- */
@@ -643,7 +643,7 @@ Search this blog...
 </b:section>
 </div>
 </footer>
-<a aria-label='Back to top' class='kt-top' data-kt='top' href='#header' style='display:flex;position:fixed;right:20px;bottom:20px;width:46px;height:46px;z-index:2147483000;align-items:center;justify-content:center;border-radius:50%;background:#0f766e;color:#fff;box-shadow:0 8px 22px rgba(13,148,136,.4);text-decoration:none;'><svg aria-hidden='true' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 15l7-7 7 7'/></svg></a>
+<b:if cond='!data:view.isLayoutMode'><a aria-label='Back to top' class='kt-top' data-kt='top' href='#header' style='display:flex;position:fixed;right:20px;bottom:20px;width:46px;height:46px;z-index:2147483000;align-items:center;justify-content:center;border-radius:50%;background:#0f766e;color:#fff;box-shadow:0 8px 22px rgba(13,148,136,.4);text-decoration:none;'><svg aria-hidden='true' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 15l7-7 7 7'/></svg></a></b:if>
 <b:section class='kt-hide' id='icon-set' maxwidgets='1' showaddelement='no'>
 <b:widget id='HTML25' locked='true' title='#Icon Set (do not edit)' type='HTML' version='2' visible='true'>
 <b:widget-settings>
