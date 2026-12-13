@@ -25,6 +25,7 @@ Open **Theme → Customize → Layout** and fill in the labelled boxes:
 - **Header:** your logo and main menu.
 - **Home hero box:** the welcome text, typing words, and search text.
 - **Footer:** your name, a short description, and your social links.
+- **Author bio:** in **Theme → Customize**, fill in **Author bio**. It shows under each post when your Blogger profile intro is empty.
 - **Also Read:** type `3` to show three related posts inside each post, or `0` to hide them.
 - **Table of contents:** `true|3` shows the table when a post has at least three headings. Use `false` to hide it.
 
