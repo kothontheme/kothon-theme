@@ -2,7 +2,7 @@
 
 A free, light, and fast Blogger theme. It looks good on phones and computers, supports dark mode, and is built for search engines.
 
-**Version:** 1.0.1
+**Version:** 1.1.0
 **License:** MIT
 
 ## Features
@@ -12,6 +12,7 @@ A free, light, and fast Blogger theme. It looks good on phones and computers, su
 - Search in the header and on the homepage
 - Numbered pages and related posts
 - Table of contents for long posts
+- Note and warning boxes, download buttons, and timer download buttons (short codes)
 - Sitemap page
 - SEO tags and structured data
 - Easy settings from Blogger's Layout page
@@ -20,21 +21,9 @@ A free, light, and fast Blogger theme. It looks good on phones and computers, su
 
 Download the latest version from the [Releases](../../releases/latest) page.
 
-## ChangeLog
+## Installation
 
-[ChangeLog](https://kothontheme.blogspot.com/p/changelog.html)
-
-## View Demo
-
-[Demo](https://kothontheme-demo.blogspot.com/).
-
-## How to Settings
-
-[Click Here](https://kothontheme.blogspot.com/)
-
-## How to Instal
-
-Follow the step-by-step guide in [INSTALL.md](https://kothontheme.blogspot.com/2026/12/how-to-install-kothon-theme-blogger.html).
+Follow the step-by-step guide in [INSTALL.md](INSTALL.md).
 
 ## License
 
