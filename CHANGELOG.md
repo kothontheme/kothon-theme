@@ -1,5 +1,18 @@
 # Changelog
 
+## Kothon Theme v1.2.0
+
+### New
+
+* Save link: a link that opens two posts from your blog, then reaches your destination. Make it on the Save link page.
+* Header timer on each post in the save-link flow, with a progress bar and a Continue button.
+* Footer step with a 5-second timer and a Next button.
+* Adult links are blocked when a save link is created (best effort).
+
+### Changed
+
+* The theme script is version 1.2.0 (jsDelivr). The template loads it with a new integrity hash.
+
 ## Kothon Theme v1.1.1
 
 ### Fixed

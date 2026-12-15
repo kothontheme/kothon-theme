@@ -1,4 +1,4 @@
-/*! Kothon Theme v1.1.1 | (c) Kothon | Released under the MIT License */
+/*! Kothon Theme v1.2.0 | (c) Kothon | Released under the MIT License */
 (function (win, doc) {
   'use strict';
 
@@ -799,6 +799,128 @@
   /* ================================================================
      14. START
   ================================================================ */
+  /* ================================================================
+     SAVE LINK FLOW (v1.2.0)
+     Long link: ?kt=<base64url JSON { u, n, k, t, v }>
+     u = destination, n = posts still to pass, k = total posts,
+     t = seconds for the header timer.
+     ================================================================ */
+  var SL_BLOCK = ['porn', 'xxx', 'xvideo', 'xnxx', 'hentai', 'nsfw', 'adult', 'erotic', 'sex', 'nude', 'camgirl', 'onlyfans', 'pornhub', 'redtube', 'youporn', 'brazzers'];
+  function slAdult(s) {
+    s = String(s || '').toLowerCase();
+    for (var i = 0; i < SL_BLOCK.length; i++) { if (s.indexOf(SL_BLOCK[i]) > -1) { return true; } }
+    return false;
+  }
+  function slEncode(obj) {
+    return win.btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function slDecode(raw) {
+    var s = String(raw || '').replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) { s += '='; }
+    try { return JSON.parse(decodeURIComponent(escape(win.atob(s)))); } catch (e) { return null; }
+  }
+  function slRead() {
+    var raw = param('kt');
+    if (!raw) { return null; }
+    var o = slDecode(raw);
+    if (!o || typeof o.u !== 'string' || !/^https?:\/\/[^\s]+$/i.test(o.u)) { return null; }
+    var n = parseInt(o.n, 10);
+    if (!(n >= 1 && n <= 3)) { return null; }
+    if (slAdult(o.u)) { return null; }
+    return { u: o.u, n: n, k: parseInt(o.k, 10) || n, t: parseInt(o.t, 10) || 5 };
+  }
+  function slRandomPost(cb) {
+    getJSON('/feeds/posts/summary?alt=json&max-results=150').then(function (j) {
+      var list = parseFeed(j).posts.filter(function (p) {
+        if (!p.url || slAdult(p.url) || slAdult(p.title)) { return false; }
+        try { return new URL(p.url).pathname !== win.location.pathname; } catch (e) { return false; }
+      });
+      cb(list.length ? list[Math.floor(Math.random() * list.length)] : null);
+    }).catch(function () { cb(null); });
+  }
+  function slGo(post, kt) {
+    var sep = post.url.indexOf('?') > -1 ? '&' : '?';
+    win.location.href = post.url + sep + 'kt=' + slEncode(kt);
+  }
+  function slNext(kt) {
+    var left = kt.n - 1;
+    if (left < 1) { win.location.href = kt.u; return; }
+    var nextKt = { u: kt.u, n: left, k: kt.k, t: kt.t, v: 1 };
+    slRandomPost(function (p) { if (p) { slGo(p, nextKt); } else { win.location.href = kt.u; } });
+  }
+  function slEl(tag, cls, html) {
+    var e = doc.createElement(tag);
+    e.className = cls;
+    if (html) { e.innerHTML = html; }
+    return e;
+  }
+  function slFooterStep(kt) {
+    var footer = $('footer.kt-footer') || $('.kt-footer');
+    if (!footer || $('.kt-sl-next')) { return; }
+    var card = slEl('div', 'kt-sl-next',
+      '<div class="kt-sl-next-in"><strong>Almost there</strong>' +
+      '<p>The next step unlocks in <span class="kt-sl-cnt">5</span> seconds.</p>' +
+      '<div class="kt-sl-track"><i class="kt-sl-fill2"></i></div>' +
+      '<div class="kt-sl-act"></div></div>');
+    footer.parentNode.insertBefore(card, footer);
+    var cnt = card.querySelector('.kt-sl-cnt');
+    var fill = card.querySelector('.kt-sl-fill2');
+    var act = card.querySelector('.kt-sl-act');
+    var start = null, T = 5000;
+    if (footer.scrollIntoView) { footer.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    function tick(ts) {
+      if (start === null) { start = ts; }
+      var el = ts - start, k = Math.min(1, el / T);
+      fill.style.width = (k * 100).toFixed(2) + '%';
+      cnt.textContent = String(Math.max(0, Math.ceil((T - el) / 1000)));
+      if (k < 1) { win.requestAnimationFrame(tick); return; }
+      cnt.textContent = '0';
+      card.querySelector('strong').textContent = 'Ready';
+      var b = slEl('button', 'kt-btn', 'Next');
+      b.type = 'button';
+      b.addEventListener('click', function () { b.disabled = true; b.textContent = 'Loading...'; slNext(kt); });
+      act.appendChild(b);
+    }
+    win.requestAnimationFrame(tick);
+  }
+  function slHeaderStep(kt, article) {
+    if ($('.kt-sl-bar')) { return; }
+    var pos = kt.k - kt.n + 1;
+    var bar = slEl('div', 'kt-sl-bar',
+      '<div class="kt-sl-head"><span class="kt-sl-tag">Post ' + pos + ' of ' + kt.k + '</span>' +
+      '<span class="kt-sl-label">Preparing your link</span><span class="kt-sl-num">' + kt.t + '</span></div>' +
+      '<div class="kt-sl-track"><i class="kt-sl-fill"></i></div><div class="kt-sl-act"></div>');
+    article.parentNode.insertBefore(bar, article);
+    var fill = bar.querySelector('.kt-sl-fill');
+    var num = bar.querySelector('.kt-sl-num');
+    var label = bar.querySelector('.kt-sl-label');
+    var act = bar.querySelector('.kt-sl-act');
+    var start = null, T = kt.t * 1000;
+    function tick(ts) {
+      if (start === null) { start = ts; }
+      var el = ts - start, k = Math.min(1, el / T);
+      fill.style.width = (k * 100).toFixed(2) + '%';
+      if (k < 1) { num.textContent = String(Math.max(1, Math.ceil((T - el) / 1000))); win.requestAnimationFrame(tick); return; }
+      num.textContent = '\u2713';
+      label.textContent = 'Ready to continue';
+      var b = slEl('button', 'kt-btn', 'Continue');
+      b.type = 'button';
+      b.addEventListener('click', function () { b.disabled = true; slFooterStep(kt); });
+      act.appendChild(b);
+    }
+    win.requestAnimationFrame(tick);
+  }
+  function initSaveLink() {
+    var kt = slRead();
+    if (!kt) { return; }
+    var article = $('#single-content');
+    if (article) { slHeaderStep(kt, article); return; }
+    /* not a post yet: open a random post first */
+    slRandomPost(function (p) {
+      if (p) { slGo(p, kt); } else { win.location.href = kt.u; }
+    });
+  }
+
   ready(function () {
     var yr = $('[data-kt="year"]');
     if (yr) { yr.textContent = new Date().getFullYear(); }
@@ -823,6 +945,7 @@
     initNoscriptImages();
     initUpdated();
     hardenLinks();
+    initSaveLink();
     if ('requestIdleCallback' in win) { win.requestIdleCallback(initAnalytics); } else { setTimeout(initAnalytics, 2000); }
   });
 })(window, document);
