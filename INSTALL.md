@@ -28,6 +28,7 @@ Open **Theme → Customize → Layout** and fill in the labelled boxes:
 - **Author bio:** in **Theme → Customize**, fill in **Author bio**. It shows under each post when your Blogger profile intro is empty.
 - **Also Read:** type `3` to show three related posts inside each post, or `0` to hide them.
 - **Table of contents:** `true|3` shows the table when a post has at least three headings. Use `false` to hide it.
+- **Short codes:** write `[note]`, `[warning]`, `[download]` or `[timer]` in a post or page to add boxes and download buttons. Short codes work in posts and pages only, not in widgets.
 
 Open **Theme → Customize** to change colours and options.
 
