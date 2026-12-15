@@ -1,4 +1,4 @@
-/*! Kothon Theme v1.0.0 | (c) Kothon | All rights reserved */
+/*! Kothon Theme v1.0.0 | (c) Kothon | Released under the MIT License */
 (function (win, doc) {
   'use strict';
 
