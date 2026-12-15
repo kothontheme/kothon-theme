@@ -1,5 +1,12 @@
 # Changelog
 
+## Kothon Theme v1.1.1
+
+### Fixed
+
+* The script's licence notice now says MIT License instead of All rights reserved. The theme code is unchanged.
+* The template loads script version 1.1.1 (jsDelivr).
+
 ## Kothon Theme v1.1.0
 
 ### New
