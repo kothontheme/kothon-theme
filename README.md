@@ -3,7 +3,7 @@
 A free, light, and fast Blogger theme. It looks good on phones and computers, supports dark mode, and is built for search engines.
 
 **Demo:** [kothontheme-demo.blogspot.com](https://kothontheme-demo.blogspot.com/)
-**Version:** 1.2.0
+**Version:** 1.1.1
 **License:** MIT
 
 ## Features
@@ -16,7 +16,6 @@ A free, light, and fast Blogger theme. It looks good on phones and computers, su
 - Note and warning boxes, download buttons, and timer download buttons (short codes)
 - Sitemap page
 - SEO tags and structured data
-- Save link: create a link that opens two posts from your blog before the destination, with a header timer and a footer Next button
 - Easy settings from Blogger's Layout page
 
 ## Download
@@ -38,7 +37,6 @@ Before you start, back up your current theme in Blogger: **Theme â†’ Customize â
 | Installation guide | [INSTALL.md](INSTALL.md) |
 | Changelog | [CHANGELOG.md](CHANGELOG.md) |
 | Blank template (reset a blog) | [blank.xml](blank.xml) |
-| Save link generator | [docs/save-link-generator-page.html](docs/save-link-generator-page.html) |
 | Latest download | [Releases](../../releases/latest) |
 | Report a problem | [Issues](../../issues) |
 
